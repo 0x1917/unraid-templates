@@ -14,7 +14,7 @@
   <Overview>Fish Speech is an open-source text-to-speech server from Fish Audio. Give it a 10 to 30 second recording of any voice, along with what's said in it, and it reads anything you type in that voice. Save voices to reuse them, or leave the voice unset and the model will pick one at random.[br][br]The image does not include the model weights. Before the first start, download the S2 Pro model from https://huggingface.co/fishaudio and place it into the Checkpoints folder below.[br][br]S2-Pro needs an NVIDIA GPU with about 24 GB of free memory. Drama 3 needs at least 48 GB: download fishaudio/drama-3 into checkpoints/drama-3 as well, and set Model Path to checkpoints/drama-3 and Compile to 0.</Overview>
   <Requires>An NVIDIA GPU with about 24 GB of free memory, the Nvidia Driver plugin, and the S2-Pro weights in the Checkpoints folder (see the overview).</Requires>
   <ExtraSearchTerms>fish speech fish audio tts text to speech voice cloning s2 pro drama 3 openaudio speech synthesis cuda nvidia gpu self-hosted ai</ExtraSearchTerms>
-  <Category>AI: MediaApp:Music: Tools:</Category>
+  <Category>AI: Tools:</Category>
   <WebUI>http://[IP]:[PORT:8080]/ui</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/0x1917/unraid-templates/master/templates/my-fish-speech.xml</TemplateURL>
   <License>Fish Audio Community License</License>
