@@ -1,4 +1,4 @@
-# unraid-templates
+# 0x1917's Unraid Templates
 
 Container templates for Unraid.
 
@@ -21,12 +21,16 @@ GitHub URL.
 
 ## Templates
 
-| Template                            | Image                               | Notes                                                                                                                                                                                         |
-| ----------------------------------- | ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `templates/my-opengym.xml`          | `0x1917/opengym:latest`             | Workout and body-weight tracker ([OpenGym](https://github.com/DuarteSantos8/openGym)).                                                                                                        |
-| `templates/my-deepseek-harness.xml` | `0x1917/deepseek-harness:latest`    | An open-source agent harness developed by DeepSeek AI ([DSH](https://github.com/deepseek-ai/deepseek-harness)).                                                                               |
-| `templates/my-magnitude.xml`        | `magnitudedev/magnitude:latest`     | Local LLM inference engine with OpenAI- and Anthropic-compatible APIs ([Magnitude](https://github.com/magnitudedev/magnitude)).                                                               |
-| `templates/my-fish-speech.xml`      | `fishaudio/fish-speech:server-cuda` | Text-to-speech and voice cloning on an NVIDIA GPU, with a browser app and an HTTP API ([Fish Speech](https://github.com/fishaudio/fish-speech)). The model weights are downloaded separately. |
+
+
+
+| Template                   | Image                               | Notes                                                                                                                                                                                               |
+| -------------------------- | ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `my-deepseek-harness.xml`  | `0x1917/deepseek-harness:latest`    | An open-source agent harness developed by DeepSeek AI ([DSH](https://github.com/deepseek-ai/deepseek-harness)).                                                                                     |
+| `my-fish-speech.xml`       | `fishaudio/fish-speech:server-cuda` | Text-to-speech and voice cloning on an NVIDIA GPU, with a browser app and an HTTP API ([Fish Speech](https://github.com/fishaudio/fish-speech)). The model weights are downloaded separately.       |
+| `my-magnitude.xml`         | `magnitudedev/magnitude:latest`     | Local LLM inference engine with OpenAI- and Anthropic-compatible APIs ([Magnitude](https://github.com/magnitudedev/magnitude)).                                                                     |
+| `my-maya-inkling-mini.xml` | `0x1917/maya-inkling-mini:latest`   | Inkling 2 Mini on one NVIDIA GPU (RTX 30 or newer), with OpenAI- and Anthropic-compatible APIs, image input, and a browser chat ([maya-inkling-mini](https://github.com/0x1917/maya-inkling-mini)). |
+| `my-opengym.xml`           | `0x1917/opengym:latest`             | Workout and body-weight tracker ([OpenGym](https://github.com/DuarteSantos8/openGym)).                    
 
 ### Install a template
 

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Container version="2">
+  <Name>Maya-Inkling-Mini</Name>
+  <Repository>0x1917/maya-inkling-mini:latest</Repository>
+  <Registry>https://github.com/0x1917/maya-inkling-mini/pkgs/container/maya-inkling-mini</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <MyMAC/>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/alesha-pro/maya-inkling-mini/issues</Support>
+  <Project>https://github.com/alesha-pro/maya-inkling-mini</Project>
+  <ReadMe>https://github.com/0x1917/maya-inkling-mini/blob/main/docs/DOCKER.md#inkling-2-mini</ReadMe>
+  <Overview>Maya-Inkling-Mini serves Thinking Machines' Inkling 2 Mini (a 26B mixture-of-experts model) on a single NVIDIA GPU with Project Maya's maya-ik2 engine, through APIs compatible with OpenAI and Anthropic, including tool calls, streaming, and image input.[br][br]On a 24 GB card every weight stays in VRAM: it writes over 100 tokens per second, and up to about 200 on code and edits with the model's own DSpark drafter. Smaller cards (8 GB or more) run it too, with part of the model in RAM and at lower speed. The image encoder runs on the CPU, so pictures take no VRAM.[br][br]The first start downloads the model, its drafter, and the image encoder's weights (about 19 GB, once) into App Data and builds the tokenizer, then serves it. Open the WebUI to chat in the browser, or point Open WebUI, coding agents, or anything else that speaks the OpenAI API at http://SERVER:18000/v1 with the model name inkling-2-mini.</Overview>
+  <Requires>An NVIDIA GPU of the RTX 30 generation or newer (Ampere or later: RTX 30, 40, and 50 series, RTX A-series and Ada workstation cards, A100, L4, L40), ideally with at least 24 GB of VRAM, and the Nvidia Driver plugin. With less than 24 GB, lower the MAX_CONTEXT or use the 8 GB Config.</Requires>
+  <ExtraSearchTerms>maya project-maya inkling inkling2 inkling-2-mini thinking machines llm inference local ai models openai api anthropic vision dspark speculative decoding moe gpu nvidia cuda rtx</ExtraSearchTerms>
+  <Category>AI: Tools:</Category>
+  <WebUI>http://[IP]:[PORT:18000]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/0x1917/unraid-templates/master/templates/my-maya-inkling-mini.xml</TemplateURL>
+  <License>MIT</License>
+  <Icon>https://raw.githubusercontent.com/0x1917/unraid-templates/refs/heads/master/assets/maya-inkling-mini/icon.png</Icon>
+  <ExtraParams>--gpus=all --ulimit memlock=-1 --stop-timeout=60</ExtraParams>
+  <PostArgs/>
+  <Config Name="Port" Target="18000" Default="18000" Mode="tcp" Description="The OpenAI- and Anthropic-compatible API, at /v1. Change the host side only; the server listens on 18000 inside the container." Type="Port" Display="always" Required="true" Mask="false">18000</Config>
+  <Config Name="App Data" Target="/data" Default="/mnt/user/appdata/maya-inkling-mini" Mode="rw" Description="The model, its drafter, and the image encoder's weights (about 19 GB, downloaded on the first start) and the tokenizer. The engine reads the model from here each time it starts." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/maya-inkling-mini</Config>
+  <Config Name="API Key" Target="MAYA_API_KEY" Default="" Mode="" Description="The key every client sends (Authorization: Bearer KEY, or x-api-key: KEY), e.g. the output of: openssl rand -hex 24." Type="Variable" Display="always" Required="true" Mask="true"></Config>
+  <Config Name="Config" Target="CONFIG" Default="ik2-mini|ik2-mini-text|ik2-mini-8gb" Mode="" Description="ik2-mini: with the DSpark drafter and image input, fastest on code and edits, up to 262k tokens of context. ik2-mini-text: no drafter and no image input, about 1 GB less VRAM, up to 344k tokens. ik2-mini-8gb: for a card with 8 GB or more, about 7 GB of VRAM but 15 GB of RAM, and 16k tokens of context (empty Context, or 16384 at most, with it)." Type="Variable" Display="advanced" Required="false" Mask="false">ik2-mini</Config>
+  <Config Name="Context" Target="MAX_CONTEXT" Default="65536" Mode="" Description="The longest conversation in tokens (prompt and answer together). Each token of context reserves 16 KB of VRAM up front: 65536 holds about 1 GB, 262144 holds about 4 GB. Empty uses the Config's default (262144, 344064, or 16384)." Type="Variable" Display="advanced" Required="false" Mask="false">65536</Config>
+  <Config Name="Idle Unload" Target="IDLE_UNLOAD" Default="0" Mode="" Description="Seconds without a request before the engine stops and gives its VRAM back to other containers. The next request loads it again, which takes up to a minute. Default is 0 (never)." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Parallel Requests" Target="PARALLEL" Default="1" Mode="" Description="The number of requests (2 to 8) that can be served at once (continuous batching) instead of one after another. Default is one at a time." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Conversation RAM" Target="IK2_SLOT_RAM_GB" Default="4" Mode="" Description="The most RAM, in GB, for conversations the engine parks in RAM when another request takes the GPU, so they come back without reading the whole prompt again (about 1 GB for a 50k-token chat). Empty: up to half of the free RAM." Type="Variable" Display="advanced" Required="false" Mask="false">4</Config>
+</Container>
