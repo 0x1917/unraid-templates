@@ -1,0 +1,77 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>telegraf</Name>
+  <Repository>telegraf-hw:1.40.1</Repository>
+  <Registry>https://hub.docker.com/_/telegraf/</Registry>
+  <Network>host</Network>
+  <MyIP/>
+  <MyMAC/>
+  <Shell>sh</Shell>
+  <Privileged>true</Privileged>
+  <Support>https://lime-technology.com/forum/index.php?topic=51498.0</Support>
+  <Project>https://github.com/influxdata/telegraf</Project>
+  <ReadMe/>
+  <Overview>Telegraf gathers metrics from your system and sends them to an InfluxDB server for storage. From InfluxDB you would typically use something like Grafana to plot the data.&#13;
+&#13;
+Both Grafana and Influxdb are available through Community Apps.&#13;
+&#13;
+This version of telegraf requires you to manually place a config file at /mnt/user/appdata/telegraf/telegraf.conf The container will not start without it.&#13;
+&#13;
+The default telegraf.conf file can be downloaded at https://github.com/influxdata/telegraf/blob/master/etc/telegraf.conf. If you would prefer not to use a config file you can search for untelegraf in community apps for a version that only uses environment variables.&#13;
+&#13;
+Configuration&#13;
+&#13;
+Container Volumes:&#13;
+/var/run/docker.sock Read Only. Location of your docker socket.&#13;
+/var/run/utmp Read Only. Location of your utmp file.&#13;
+/run/udev Read Only. Allows you to identify devices based on their properties, like vendor ID and device ID&#13;
+/rootfs Read Only. To be mapped to the root of the host file system. This is so the disk usage reported will be that of the host system.&#13;
+/rootfs/etc Read Only. To be mapped to the etc of the host file system. This is so the disk usage reported will be that of the host system.&#13;
+/rootfs/proc Read Only. To be mapped to the proc of the host file system. This is so the disk usage reported will be that of the host system.&#13;
+/rootfs/sys Read Only. To be mapped to the sys of the host file system. This is so the disk usage reported will be that of the host system.&#13;
+&#13;
+Environment Variables:&#13;
+HOST_MOUNT_PREFIX Name of container volume mapping of the root file system.&#13;
+HOST_ETC Name of the etc volume mapping of the root file system.&#13;
+HOST_PROC Name of the proc volume mapping of the root file system.&#13;
+HOST_SYS Name of the sys volume mapping of the root file system.</Overview>
+  <Category>Tools:</Category>
+  <WebUI/>
+  <TemplateURL>https://raw.githubusercontent.com/atribe/unRAID-docker/master/telegraf.xml</TemplateURL>
+  <Icon>https://github.com/atribe/unRAID-docker/raw/master/icons/telegraf.png</Icon>
+  <ExtraParams>--runtime=nvidia --entrypoint /usr/bin/telegraf</ExtraParams>
+  <PostArgs/>
+  <CPUset/>
+  <DateInstalled>1791006728</DateInstalled>
+  <DonateText/>
+  <DonateLink/>
+  <Requires/>
+  <Config Name="Configuration" Target="/etc/telegraf/telegraf.conf" Default="/mnt/user/appdata/telegraf/telegraf.conf" Mode="rw" Description="" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/telegraf/telegraf.conf</Config>
+  <Config Name="Host Path 1" Target="/var/run/utmp" Default="/var/run/utmp" Mode="ro" Description="" Type="Path" Display="always" Required="true" Mask="false">/var/run/utmp</Config>
+  <Config Name="Host Path 2" Target="/var/run/docker.sock" Default="/var/run/docker.sock" Mode="ro" Description="" Type="Path" Display="always" Required="true" Mask="false">/var/run/docker.sock</Config>
+  <Config Name="Host Path 3" Target="/rootfs" Default="/" Mode="ro" Description="" Type="Path" Display="always" Required="true" Mask="false">/</Config>
+  <Config Name="Host Path 4" Target="/rootfs/sys" Default="/sys" Mode="ro" Description="" Type="Path" Display="always" Required="true" Mask="false">/sys</Config>
+  <Config Name="Host Path 5" Target="/rootfs/etc" Default="/etc" Mode="ro" Description="" Type="Path" Display="always" Required="true" Mask="false">/etc</Config>
+  <Config Name="Host Path 6" Target="/rootfs/proc" Default="/proc" Mode="ro" Description="" Type="Path" Display="always" Required="true" Mask="false">/proc</Config>
+  <Config Name="Host Path 8" Target="/dev" Default="/dev" Mode="ro" Description="" Type="Path" Display="always" Required="false" Mask="false">/dev</Config>
+  <Config Name="Key 1" Target="HOST_PROC" Default="/rootfs/proc" Mode="" Description="" Type="Variable" Display="always" Required="false" Mask="false">/rootfs/proc</Config>
+  <Config Name="Key 2" Target="HOST_SYS" Default="/rootfs/sys" Mode="" Description="" Type="Variable" Display="always" Required="false" Mask="false">/rootfs/sys</Config>
+  <Config Name="Key 3" Target="HOST_ETC" Default="/rootfs/etc" Mode="" Description="" Type="Variable" Display="always" Required="false" Mask="false">/rootfs/etc</Config>
+  <Config Name="Key 4" Target="HOST_MOUNT_PREFIX" Default="/rootfs" Mode="" Description="" Type="Variable" Display="always" Required="false" Mask="false">/rootfs</Config>
+  <Config Name="NVIDIA_VISIBLE_DEVICES" Target="NVIDIA_VISIBLE_DEVICES" Default="all" Mode="" Description="GPU access: nvidia runtime injection is env-driven" Type="Variable" Display="advanced" Required="false" Mask="false">all</Config>
+  <Config Name="NVIDIA_DRIVER_CAPABILITIES" Target="NVIDIA_DRIVER_CAPABILITIES" Default="all" Mode="" Description="" Type="Variable" Display="advanced" Required="false" Mask="false">all</Config>
+  <TailscaleStateDir/>
+  <Config Name="SONARR_API_KEY" Target="SONARR_API_KEY" Default="" Mode="" Description="varken->telegraf secret" Type="Variable" Display="advanced" Required="false" Mask="true">CHANGE_ME</Config>
+  <Config Name="RADARR_API_KEY" Target="RADARR_API_KEY" Default="" Mode="" Description="varken->telegraf secret" Type="Variable" Display="advanced" Required="false" Mask="true">CHANGE_ME</Config>
+  <Config Name="LIDARR_API_KEY" Target="LIDARR_API_KEY" Default="" Mode="" Description="varken->telegraf secret" Type="Variable" Display="advanced" Required="false" Mask="true">CHANGE_ME</Config>
+  <Config Name="PROWLARR_API_KEY" Target="PROWLARR_API_KEY" Default="" Mode="" Description="varken->telegraf secret" Type="Variable" Display="advanced" Required="false" Mask="true">CHANGE_ME</Config>
+  <Config Name="QBITTORRENT_API_KEY" Target="QBITTORRENT_API_KEY" Default="" Mode="" Description="varken->telegraf secret" Type="Variable" Display="advanced" Required="false" Mask="true">CHANGE_ME</Config>
+  <Config Name="JELLYFIN_API_KEY" Target="JELLYFIN_API_KEY" Default="" Mode="" Description="varken->telegraf secret" Type="Variable" Display="advanced" Required="false" Mask="true">CHANGE_ME</Config>
+  <Config Name="IMMICH_API_KEY" Target="IMMICH_API_KEY" Default="" Mode="" Description="varken->telegraf secret" Type="Variable" Display="advanced" Required="false" Mask="true">CHANGE_ME</Config>
+  <Config Name="PAPERLESS_API_KEY" Target="PAPERLESS_API_KEY" Default="" Mode="" Description="varken->telegraf secret" Type="Variable" Display="advanced" Required="false" Mask="true">CHANGE_ME</Config>
+  <Config Name="PLEX_TOKEN" Target="PLEX_TOKEN" Default="" Mode="" Description="varken->telegraf secret" Type="Variable" Display="advanced" Required="false" Mask="true">CHANGE_ME</Config>
+  <Config Name="POSTGRES_TELEGRAF_PASSWORD" Target="POSTGRES_TELEGRAF_PASSWORD" Default="" Mode="" Description="varken->telegraf secret" Type="Variable" Display="advanced" Required="false" Mask="true">CHANGE_ME</Config>
+  <Config Name="ADGUARD_USER" Target="ADGUARD_USER" Default="" Mode="" Description="varken->telegraf secret" Type="Variable" Display="advanced" Required="false" Mask="true">CHANGE_ME</Config>
+  <Config Name="ADGUARD_PASSWORD" Target="ADGUARD_PASSWORD" Default="" Mode="" Description="varken->telegraf secret" Type="Variable" Display="advanced" Required="false" Mask="true">CHANGE_ME</Config>
+  <Config Name="INFLUXDB_API_TOKEN" Target="INFLUXDB_API_TOKEN" Default="" Mode="" Description="InfluxDB 3 operator token" Type="Variable" Display="advanced" Required="false" Mask="true">CHANGE_ME</Config>
+</Container>
