@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Container version="2">
+  <Name>travel-companion</Name>
+  <Repository>0x1917/travel-companion:latest</Repository>
+  <Registry>https://github.com/0x1917/travel-companion</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <MyMAC/>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/0x1917/travel-companion/issues</Support>
+  <Project>https://github.com/0x1917/travel-companion</Project>
+  <ReadMe>https://github.com/0x1917/travel-companion#readme</ReadMe>
+  <Overview>Check off the countries you have visited on an interactive globe, plan trips, and see your travel stats: countries per year, continents, and how much of the world you have seen.[br][br]Your travel data is stored in each visitor's own browser, not on the server, so the container needs no App Data and keeps nothing. Use Settings, Export backup to keep a copy or move to another browser or device. Only one browser tab can have the app open at a time.[br][br]Serve it at the root of a host or port (for example http://server:8099/ or trips.example.com), not under a sub-path such as example.com/trips: the map will not load there.</Overview>
+  <Requires></Requires>
+  <ExtraSearchTerms>travel trips map globe countries visited itinerary planner passport stats</ExtraSearchTerms>
+  <Category>Productivity: Tools:Utilities</Category>
+  <WebUI>http://[IP]:[PORT:80]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/0x1917/unraid-templates/master/templates/my-travel-companion.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/0x1917/unraid-templates/refs/heads/master/assets/travel-companion/icon.png</Icon>
+  <ExtraParams></ExtraParams>
+  <PostArgs/>
+  <Config Name="Port" Target="80" Default="8099" Mode="tcp" Description="The website. Change the host side only; the site listens on 80 inside the container." Type="Port" Display="always" Required="true" Mask="false">8099</Config>
+</Container>
