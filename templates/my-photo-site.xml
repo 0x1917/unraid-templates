@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Container version="2">
+  <Name>photo-site</Name>
+  <Repository>0x1917/photo-site:latest</Repository>
+  <Registry>https://github.com/0x1917/photo-site</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <MyMAC/>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/0x1917/photo-site/issues</Support>
+  <Project>https://github.com/0x1917/photo-site</Project>
+  <ReadMe>https://github.com/0x1917/photo-site#readme</ReadMe>
+  <Overview>A photo album website built from a folder of photos. Each folder in the library is an album, and each image in it is a photo: there is no database and nothing to upload. The site rebuilds itself about 30 seconds after the folder stops changing, and every hour.[br][br]Your originals are only read, never changed. Resized AVIF and WebP copies go in App Data, so later rebuilds only process new photos. JPEG, PNG, WebP, TIFF, and HEIC are supported; videos and RAW files are skipped. Add an optional album.md to a folder to set its title, description, cover photo, or date.[br][br]To rebuild right away, run: docker exec photo-site rebuild</Overview>
+  <Requires></Requires>
+  <ExtraSearchTerms>photo photos gallery album albums portfolio static site website pictures travel avif webp heic</ExtraSearchTerms>
+  <Category>MediaServer:Photos</Category>
+  <WebUI>http://[IP]:[PORT:8080]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/0x1917/unraid-templates/master/templates/my-photo-site.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/0x1917/unraid-templates/refs/heads/master/assets/photo-site/icon.png</Icon>
+  <ExtraParams></ExtraParams>
+  <PostArgs/>
+  <Config Name="Port" Target="8080" Default="8090" Mode="tcp" Description="The website. Change the host side only; the site listens on 8080 inside the container." Type="Port" Display="always" Required="true" Mask="false">8090</Config>
+  <Config Name="Library" Target="/library" Default="/mnt/user/photos/albums" Mode="ro" Description="The folder of albums: each folder inside it is one album. Mounted read-only. The container will not start if this path is missing." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/photos/albums</Config>
+  <Config Name="App Data" Target="/cache" Default="/mnt/user/appdata/photo-site" Mode="rw" Description="Resized copies of every photo, so restarts and rebuilds don't redo them. About 1 MB per photo." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/photo-site</Config>
+  <Config Name="Site Name" Target="SITE_NAME" Default="Photos" Mode="" Description="The name shown in the menu bar, the footer, and browser tabs." Type="Variable" Display="always" Required="false" Mask="false">Photos</Config>
+  <Config Name="Site Description" Target="SITE_DESCRIPTION" Default="" Mode="" Description="One line shown under the slideshow on the home page and in link previews." Type="Variable" Display="always" Required="false" Mask="false"></Config>
+</Container>
