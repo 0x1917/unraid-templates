@@ -11,7 +11,7 @@
   <Support>https://github.com/0x1917/travel-companion/issues</Support>
   <Project>https://github.com/0x1917/travel-companion</Project>
   <ReadMe>https://github.com/0x1917/travel-companion#readme</ReadMe>
-  <Overview>Check off the countries you have visited on an interactive globe, plan trips, and see your travel stats: countries per year, continents, and how much of the world you have seen.[br][br]Your travel data is stored in each visitor's own browser, not on the server, so the container needs no App Data and keeps nothing. Use Settings, Export backup to keep a copy or move to another browser or device. Only one browser tab can have the app open at a time.[br][br]Serve it at the root of a host or port (for example http://server:8099/ or trips.example.com), not under a sub-path such as example.com/trips: the map will not load there.</Overview>
+  <Overview>Check off the countries you have visited on an interactive globe, plan trips day by day, and see your travel stats.[br][br]Your trips live in one database in App Data, and every browser and device that opens the app syncs with it. Each browser also keeps an offline copy. The container also serves a calendar feed of all your trips at /calendar.ics, with times in each place's own time zone, and an MCP server at /mcp, so Claude can look up and plan your trips.[br][br]There is no sign-in: anyone who can reach the port can read and change your trips. Keep it on your home network or behind your own authentication.[br][br]Serve it at the root of a host or port (for example http://server:8099/ or trips.example.com), not under a sub-path such as example.com/trips: the map will not load there.</Overview>
   <Requires></Requires>
   <ExtraSearchTerms>travel trips map globe countries visited itinerary planner passport stats</ExtraSearchTerms>
   <Category>Productivity: Tools:Utilities</Category>
@@ -21,4 +21,6 @@
   <ExtraParams></ExtraParams>
   <PostArgs/>
   <Config Name="Port" Target="80" Default="8099" Mode="tcp" Description="The website. Change the host side only; the site listens on 80 inside the container." Type="Port" Display="always" Required="true" Mask="false">8099</Config>
+  <Config Name="App Data" Target="/data" Default="/mnt/user/appdata/travel-companion" Mode="rw" Description="Your trips, stops, plans, and visited countries (one SQLite file). Back this folder up." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/travel-companion</Config>
+  <Config Name="Time zone" Target="TZ" Default="America/New_York" Mode="" Description="Where you live, as an IANA zone such as Europe/Lisbon. Decides when a trip counts as finished." Type="Variable" Display="always" Required="false" Mask="false">America/New_York</Config>
 </Container>
