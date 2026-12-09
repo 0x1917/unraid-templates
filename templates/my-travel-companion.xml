@@ -22,5 +22,4 @@
   <PostArgs/>
   <Config Name="Port" Target="80" Default="8099" Mode="tcp" Description="The website. Change the host side only; the site listens on 80 inside the container." Type="Port" Display="always" Required="true" Mask="false">8099</Config>
   <Config Name="App Data" Target="/data" Default="/mnt/user/appdata/travel-companion" Mode="rw" Description="Your trips, stops, plans, and visited countries (one SQLite file). Back this folder up." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/travel-companion</Config>
-  <Config Name="Time zone" Target="TZ" Default="America/New_York" Mode="" Description="Where you live, as an IANA zone such as Europe/Lisbon. Decides when a trip counts as finished." Type="Variable" Display="always" Required="false" Mask="false">America/New_York</Config>
 </Container>
