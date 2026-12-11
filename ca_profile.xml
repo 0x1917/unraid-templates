@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <CommunityApplications>
   <Profile>Container templates for Unraid.</Profile>
-  <WebPage>https://github.com/0x1917/unraid-templates</WebPage>
+  <WebPage>https://github.com/0x1917</WebPage>
   <Icon>https://raw.githubusercontent.com/0x1917/unraid-templates/main/icon.png</Icon>
   <DonateLink>https://buymeacoffee.com/0x1917</DonateLink>
   <DonateText>Appreciate my work? Show your support.</DonateText>
